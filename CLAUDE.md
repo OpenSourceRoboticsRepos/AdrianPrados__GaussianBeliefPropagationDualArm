@@ -41,3 +41,10 @@ All upstream scripts are interactive and loop forever (`while True`), GUI only.
 - Build: `docker build --progress=plain -t osrr/adrianprados__gaussianbeliefpropagationdualarm:demo .`
 - Run: `docker run --rm --name osrr_gbpdual osrr/adrianprados__gaussianbeliefpropagationdualarm:demo`
   -> prints per-part metrics and `[demo] RESULT: PASS|FAIL`.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/adrianprados__gaussianbeliefpropagationdualarm:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/adrianprados__gaussianbeliefpropagationdualarm:demo osrr/adrianprados__gaussianbeliefpropagationdualarm:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
