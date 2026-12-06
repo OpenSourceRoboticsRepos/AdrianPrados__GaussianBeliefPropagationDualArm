@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/run_headless.py
 base_image: python:3.10-slim
-gpu_required: no
+gpu_required: "no"
 data: bundled (pybullet_data KUKA IIWA URDF; Bezier reference paths defined in the scripts)
 demo: runs upstream test_factorgraph.py, test_motion2D.py, test_motion3D.py and 2armsBullet.py (PyBullet DIRECT) unchanged via runpy with headless monkeypatches and stop conditions; reports GBP timing, goal reaching, clearances and arm-arm contacts
 run_command: docker build --progress=plain -t osrr/adrianprados__gaussianbeliefpropagationdualarm:demo . && docker run --rm --name osrr_gbpdual osrr/adrianprados__gaussianbeliefpropagationdualarm:demo
 result: success
-result_detail: factor graph test matches analytic beliefs; 2D/3D agents reach goal (frames 198/30) without obstacle penetration (min clearance 24.8 px / 2.4); dual IIWA: both arms complete (cycles 61/72 of 75), min EE-EE 23.9 cm (reference paths would come within 5.3 cm), min link-link 9.7 cm, 0 contacts; GBP 12-iteration step 0.8 s (~67 ms/iter) on CPU
+result_detail: "factor graph test matches analytic beliefs; 2D/3D agents reach goal (frames 198/30) without obstacle penetration (min clearance 24.8 px / 2.4); dual IIWA: both arms complete (cycles 61/72 of 75), min EE-EE 23.9 cm (reference paths would come within 5.3 cm), min link-link 9.7 cm, 0 contacts; GBP 12-iteration step 0.8 s (~67 ms/iter) on CPU"
 fixes: scripts are GUI-only infinite loops -> runpy wrapper with p.GUI->p.DIRECT, time.sleep no-op, SDL dummy, matplotlib Agg, Env.step_plan/step_move wrapped for timing/metrics and StopDemo exception; pybullet 3.2.6 compiled from sdist (build-essential)
 image_size: 1.28 GB
 build_minutes: 4
 work_minutes: 35
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
