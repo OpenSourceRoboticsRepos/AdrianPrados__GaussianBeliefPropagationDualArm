@@ -107,7 +107,8 @@ both arms finish their crossing paths with no arm-arm contact.
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/IROS/2025/repos/AdrianPrados__GaussianBeliefPropagationDualArm
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/AdrianPrados__GaussianBeliefPropagationDualArm.git
+cd AdrianPrados__GaussianBeliefPropagationDualArm
 docker build --progress=plain -t osrr/adrianprados__gaussianbeliefpropagationdualarm:demo .
 docker run --rm --name osrr_gbpdual osrr/adrianprados__gaussianbeliefpropagationdualarm:demo
 # single part:  ... :demo python docker/run_headless.py arms   (factorgraph|motion2d|motion3d|arms)
